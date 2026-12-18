@@ -1,0 +1,51 @@
+html {
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+.main-box {
+  width: 50%;
+  margin: 4rem auto;
+  padding: 4rem 2rem;
+  background-color: #f8f9fa;
+  border: 2px solid #1864ab;
+  box-shadow: 0 10px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 20px;
+}
+
+.main-text {
+  color: #1864ab;
+  font-size: 3rem;
+}
+
+.task-input-label {
+  display: block;
+  font-size: 2rem;
+}
+
+.task-input {
+  display: block;
+  width: 70%;
+}
+
+.task-input-wrapper {
+  display: flex;
+  gap: 5px;
+
+}
+
+.task-list {
+  padding: 0;
+}
+
+.task-list-item {
+  display: flex;
+  gap: 5px;
+
+  align-content: center;
+  align-items: center;
+}
+
+.delete-icon, .keyboard_return-icon {
+  color: #1864ab;
+}

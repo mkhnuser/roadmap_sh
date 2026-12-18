@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Let's load specific Google Material Icons. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=delete,keyboard_return" />
+    <style>
+    .material-symbols-outlined {
+      font-variation-settings:
+      'FILL' 0,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 24
+    }
+    </style>
+
+
+    <!-- Let's download Roboto font. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./style.css"></link>
+    <title>Task Tracker</title>
+  </head>
+  <body>
+    <main class="main-box">
+      <h1 class="main-text">Beautiful Task Tracker</h1>
+
+      <form>
+        <label for="task-input" class="task-input-label">New day, same task, to create:</label>
+        <div class="task-input-wrapper">
+          <input
+            type="text"
+            id="task-input"
+            class="task-input"
+            name="task-input"
+            value=""
+            placeholder="What's on your mind today?"
+            required
+          />
+          <span class="material-symbols-outlined keyboard_return-icon">keyboard_return</span>
+        </div>
+      </form>
+
+      <ol class="task-list">
+        <!-- The list is to be populated with tasks. -->
+        <li class="task-list-item">
+          <input type="checkbox" id="task-checkbox" class="task-checkbox" name="task-checkbox" />
+          <span>Some important note goes here...</span>
+          <span class="material-symbols-outlined delete-icon">delete</span>
+        </li>
+      </ol>
+    </main>
+  </body>
+</html>
