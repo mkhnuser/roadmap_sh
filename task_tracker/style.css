@@ -29,9 +29,9 @@ html {
 }
 
 .task-input-wrapper {
+  margin-top: 5px;
   display: flex;
   gap: 5px;
-
 }
 
 .task-list {

@@ -1,0 +1,16 @@
+{
+  "name": "task_tracker",
+  "version": "1.0.0",
+  "description": "https://roadmap.sh/projects/task-tracker-js",
+  "main": "./dist/main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}
