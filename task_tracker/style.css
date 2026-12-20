@@ -26,6 +26,7 @@ html {
 .task-input {
   display: block;
   width: 70%;
+  outline-color: #1864ab;
 }
 
 .task-input-wrapper {
@@ -34,7 +35,7 @@ html {
   gap: 5px;
 }
 
-.task-list {
+.task-display-list {
   padding: 0;
 }
 
@@ -48,4 +49,18 @@ html {
 
 .delete-icon, .keyboard_return-icon {
   color: #1864ab;
+
+  /* Let's move icons a bit lower. */
+  position: relative;
+  top: 2px;
+  /* */
+}
+
+.keyboard_return-button, .task-delete-button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  border: 2px solid #1864ab;
+  border-radius: 20px;
 }

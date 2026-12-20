@@ -43,16 +43,23 @@
             placeholder="What's on your mind today?"
             required
           />
-          <span class="material-symbols-outlined keyboard_return-icon">keyboard_return</span>
+          <button
+              type="submit"
+              class="keyboard_return-button"
+          >
+            <span class="material-symbols-outlined keyboard_return-icon">keyboard_return</span>
+          </button>
         </div>
       </form>
 
-      <ol class="task-list">
-        <!-- The list is to be populated with tasks. -->
+      <ol class="task-display-list">
+        <!-- The list is to be populated with user tasks. -->
         <li class="task-list-item">
           <input type="checkbox" id="task-checkbox" class="task-checkbox" name="task-checkbox" />
-          <span>Some important note goes here...</span>
-          <span class="material-symbols-outlined delete-icon">delete</span>
+          <span>I am an example task!...</span>
+          <button type="submit" class="task-delete-button">
+            <span class="material-symbols-outlined delete-icon">delete</span>
+          </button>
         </li>
       </ol>
     </main>
