@@ -20,7 +20,23 @@ function deleteTask(e: PointerEvent, task: Task, taskArray: TaskArray): void {
   throw new Error("Expected to actually delete a task!")
 }
 
-function createTaskListItem(task: Task, taskArray: TaskArray, taskDisplayList: HTMLOListElement): HTMLLIElement {
+function crossOutTask(e: Event, task: Task): void {
+  if (!(e.currentTarget instanceof HTMLInputElement)) {
+    throw new Error("Expected current target to be an input element!")
+  }
+
+  if (e.currentTarget.checked) {
+    task.isCrossedOut = true
+  } else {
+    task.isCrossedOut = false
+  }
+}
+
+function createTaskListItem(
+  task: Task,
+  taskArray: TaskArray,
+  taskDisplayList: HTMLOListElement
+): HTMLLIElement {
   const taskListItem = document.createElement("li")
   taskListItem.setAttribute("id", task.taskId)
   taskListItem.classList.add("task-list-item")
@@ -30,15 +46,27 @@ function createTaskListItem(task: Task, taskArray: TaskArray, taskDisplayList: H
   taskCheckbox.id = "task-checkbox"
   taskCheckbox.classList.add("task-checkbox")
   taskCheckbox.setAttribute("name", "task-checkbox")
+  if (task.isCrossedOut) {
+    taskCheckbox.setAttribute("checked", String(true))
+  }
+  taskCheckbox.addEventListener("change",
+    (e: Event): void => {
+      crossOutTask(e, task)
+      renderTasks(taskArray, taskDisplayList)
+    }
+  )
 
   const taskTextSpan = document.createElement("span")
   taskTextSpan.innerText = task.content
+  if (task.isCrossedOut) {
+    taskTextSpan.classList.add("crossed-out-text")
+  }
 
   const taskDeleteButton = document.createElement("button")
   taskDeleteButton.setAttribute("type", "submit")
   taskDeleteButton.classList.add("task-delete-button")
   taskDeleteButton.addEventListener("click",
-    (e: PointerEvent) => {
+    (e: PointerEvent): void => {
       deleteTask(e, task, taskArray)
       renderTasks(taskArray, taskDisplayList)
     }

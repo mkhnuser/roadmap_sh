@@ -62,6 +62,10 @@ html {
   max-width: 65ch;
 }
 
+.crossed-out-text {
+  text-decoration: line-through;
+}
+
 .delete-icon, .keyboard_return-icon {
   color: #1864ab;
 
