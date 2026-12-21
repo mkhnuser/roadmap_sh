@@ -14,12 +14,7 @@ function crossOutTask(e, task) {
     if (!(e.currentTarget instanceof HTMLInputElement)) {
         throw new Error("Expected current target to be an input element!");
     }
-    if (e.currentTarget.checked) {
-        task.isCrossedOut = true;
-    }
-    else {
-        task.isCrossedOut = false;
-    }
+    task.isCrossedOut = e.currentTarget.checked;
 }
 function createTaskListItem(task, taskArray, taskDisplayList) {
     const taskListItem = document.createElement("li");
@@ -27,7 +22,6 @@ function createTaskListItem(task, taskArray, taskDisplayList) {
     taskListItem.classList.add("task-list-item");
     const taskCheckbox = document.createElement("input");
     taskCheckbox.setAttribute("type", "checkbox");
-    taskCheckbox.id = "task-checkbox";
     taskCheckbox.classList.add("task-checkbox");
     taskCheckbox.setAttribute("name", "task-checkbox");
     if (task.isCrossedOut) {
@@ -43,7 +37,6 @@ function createTaskListItem(task, taskArray, taskDisplayList) {
         taskTextSpan.classList.add("crossed-out-text");
     }
     const taskDeleteButton = document.createElement("button");
-    taskDeleteButton.setAttribute("type", "submit");
     taskDeleteButton.classList.add("task-delete-button");
     taskDeleteButton.addEventListener("click", (e) => {
         deleteTask(e, task, taskArray);

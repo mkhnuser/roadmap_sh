@@ -25,11 +25,7 @@ function crossOutTask(e: Event, task: Task): void {
     throw new Error("Expected current target to be an input element!")
   }
 
-  if (e.currentTarget.checked) {
-    task.isCrossedOut = true
-  } else {
-    task.isCrossedOut = false
-  }
+  task.isCrossedOut = e.currentTarget.checked
 }
 
 function createTaskListItem(
@@ -43,7 +39,6 @@ function createTaskListItem(
 
   const taskCheckbox = document.createElement("input")
   taskCheckbox.setAttribute("type", "checkbox")
-  taskCheckbox.id = "task-checkbox"
   taskCheckbox.classList.add("task-checkbox")
   taskCheckbox.setAttribute("name", "task-checkbox")
   if (task.isCrossedOut) {
@@ -63,7 +58,6 @@ function createTaskListItem(
   }
 
   const taskDeleteButton = document.createElement("button")
-  taskDeleteButton.setAttribute("type", "submit")
   taskDeleteButton.classList.add("task-delete-button")
   taskDeleteButton.addEventListener("click",
     (e: PointerEvent): void => {
