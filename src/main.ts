@@ -1,12 +1,28 @@
 interface Task {
   createdAt: Date
+  taskId: string,
   content: string
   isCrossedOut: boolean
 }
 type TaskArray = Task[]
 
-function createTaskListItem(task: Task): HTMLLIElement {
+function deleteTask(e: PointerEvent, task: Task, taskArray: TaskArray): void {
+  const taskIdToDelete = task.taskId
+
+  for (let i = 0; i < taskArray.length; i++) {
+    const t = taskArray[i]
+    if (t.taskId === taskIdToDelete) {
+      taskArray.splice(i, 1)
+      return
+    }
+  }
+
+  throw new Error("Expected to actually delete a task!")
+}
+
+function createTaskListItem(task: Task, taskArray: TaskArray, taskDisplayList: HTMLOListElement): HTMLLIElement {
   const taskListItem = document.createElement("li")
+  taskListItem.setAttribute("id", task.taskId)
   taskListItem.classList.add("task-list-item")
 
   const taskCheckbox = document.createElement("input")
@@ -21,6 +37,12 @@ function createTaskListItem(task: Task): HTMLLIElement {
   const taskDeleteButton = document.createElement("button")
   taskDeleteButton.setAttribute("type", "submit")
   taskDeleteButton.classList.add("task-delete-button")
+  taskDeleteButton.addEventListener("click",
+    (e: PointerEvent) => {
+      deleteTask(e, task, taskArray)
+      renderTasks(taskArray, taskDisplayList)
+    }
+  )
 
   const deleteIconSpan = document.createElement("span")
   deleteIconSpan.innerText = "delete"
@@ -35,9 +57,10 @@ function createTaskListItem(task: Task): HTMLLIElement {
   return taskListItem
 }
 
-function updateTasks(taskArray: TaskArray, taskContent: string): void {
+function addTask(taskArray: TaskArray, taskContent: string): void {
   taskArray.push({
     createdAt: new Date(),
+    taskId: crypto.randomUUID(),
     content: taskContent,
     isCrossedOut: false,
   })
@@ -49,7 +72,7 @@ function renderTasks(taskArray: TaskArray, taskDisplayList: HTMLOListElement): v
 
   // Populate a task display list.
   for (const task of taskArray) {
-    taskDisplayList.appendChild(createTaskListItem(task))
+    taskDisplayList.appendChild(createTaskListItem(task, taskArray, taskDisplayList))
   }
 }
 
@@ -81,7 +104,7 @@ function handleFormSubmitEvent(
     return
   }
 
-  updateTasks(taskArray, taskContent)
+  addTask(taskArray, taskContent)
   renderTasks(taskArray, taskDisplayList)
   clearForm(taskInputInput)
 }

@@ -1,6 +1,18 @@
 "use strict";
-function createTaskListItem(task) {
+function deleteTask(e, task, taskArray) {
+    const taskIdToDelete = task.taskId;
+    for (let i = 0; i < taskArray.length; i++) {
+        const t = taskArray[i];
+        if (t.taskId === taskIdToDelete) {
+            taskArray.splice(i, 1);
+            return;
+        }
+    }
+    throw new Error("Expected to actually delete a task!");
+}
+function createTaskListItem(task, taskArray, taskDisplayList) {
     const taskListItem = document.createElement("li");
+    taskListItem.setAttribute("id", task.taskId);
     taskListItem.classList.add("task-list-item");
     const taskCheckbox = document.createElement("input");
     taskCheckbox.setAttribute("type", "checkbox");
@@ -12,6 +24,10 @@ function createTaskListItem(task) {
     const taskDeleteButton = document.createElement("button");
     taskDeleteButton.setAttribute("type", "submit");
     taskDeleteButton.classList.add("task-delete-button");
+    taskDeleteButton.addEventListener("click", (e) => {
+        deleteTask(e, task, taskArray);
+        renderTasks(taskArray, taskDisplayList);
+    });
     const deleteIconSpan = document.createElement("span");
     deleteIconSpan.innerText = "delete";
     taskDeleteButton.classList.add("material-symbols-outlined");
@@ -22,9 +38,10 @@ function createTaskListItem(task) {
     taskDeleteButton.appendChild(deleteIconSpan);
     return taskListItem;
 }
-function updateTasks(taskArray, taskContent) {
+function addTask(taskArray, taskContent) {
     taskArray.push({
         createdAt: new Date(),
+        taskId: crypto.randomUUID(),
         content: taskContent,
         isCrossedOut: false,
     });
@@ -34,7 +51,7 @@ function renderTasks(taskArray, taskDisplayList) {
     taskDisplayList.replaceChildren();
     // Populate a task display list.
     for (const task of taskArray) {
-        taskDisplayList.appendChild(createTaskListItem(task));
+        taskDisplayList.appendChild(createTaskListItem(task, taskArray, taskDisplayList));
     }
 }
 function clearForm(taskInputInput) {
@@ -55,7 +72,7 @@ function handleFormSubmitEvent(e, taskArray, taskDisplayList, taskInputInput) {
     if (!taskContent) {
         return;
     }
-    updateTasks(taskArray, taskContent);
+    addTask(taskArray, taskContent);
     renderTasks(taskArray, taskDisplayList);
     clearForm(taskInputInput);
 }
